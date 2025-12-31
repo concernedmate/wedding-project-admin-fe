@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+/* ============================== Import Font Style ============================== */
+@font-face {
+    font-family: 'Poppins';
+    src: url('./assets/fonts/Poppins-Light.ttf') format('truetype');
+    font-weight: 300;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('./assets/fonts/Poppins-Regular.ttf') format('truetype');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('./assets/fonts/Poppins-Medium.ttf') format('truetype');
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('./assets/fonts/Poppins-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('./assets/fonts/Poppins-Bold.ttf') format('truetype');
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Ultra';
+    src: url('./assets/fonts/Ultra-Regular.ttf') format('truetype');
+    font-weight: normal;
+}
+
+.ultraFont {
+    font-family: 'Ultra', serif;
+    --tw-tracking: var(--tracking-widest);
+    letter-spacing: var(--tracking-widest);
+}
+
+/* ============================== Import Font Style ============================== */
+
+
+/* ============================== Color Style ============================== */
+@theme {
+    --color-main-one: #28495A;
+    --color-main-one-hover: #356277;
+
+    --color-main-two: #E7C568;
+    --color-main-two-hover: #F0D482;
+
+    --color-main-three: #DDA853;
+
+    --color-main-four: #265658;
+
+    --color-danger: #9f1e49;
+    --color-danger-hover: #7e1737;
+
+    --color-alert-background: #ffffff;
+    --color-popup-background: #ffffff;
+
+    --color-btn-success: #118a7e;
+    --color-btn-success-hover: #0e6e64;
+    --color-btn-warning: #f5a623;
+    --color-btn-warning-hover: #c97f0a;
+    --color-btn-danger: #9f1e49;
+    --color-btn-danger-hover: #7c183a;
+}
+
+:root {
+    --main-one-color: #28495A;
+    --main-one-color-hover: #356277;
+    --main-one-color-hover-alt: #1E3644;
+
+    --main-two-color: #E7C568;
+    --main-two-color-hover: #F0D482;
+    --main-two-color-hover-alt: #C9A94F;
+
+    --sidebar-active: #356277;
+
+    --alert-background: #ffffff;
+    --popup-background: #ffffff;
+
+    --good-color: #118a7e;
+    --warn-color: #c97f0a;
+
+    --danger-color: #9f1e49;
+    --danger-color-hover: #b41b4e;
+}
+
+/* ============================== Color Style ============================== */
+
+
+/* ============================== Main Style ============================== */
+body {
+    color: black;
+    background-color: #F0F8FF;
+    font-family: "Poppins", sans-serif;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.shadow-one {
+    box-shadow: -3px 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+.shadow-two {
+    box-shadow: -3px 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================== Main Style ============================== */
+
+
+/* ============================== ALERT STYLING ============================== */
+/* --- KEYFRAMES --- */
+@keyframes done {
+
+    0%,
+    100% {
+        background-color: var(--alert-background);
+    }
+
+    10%,
+    80% {
+        background-color: var(--good-color);
+    }
+}
+
+@keyframes warning {
+
+    0%,
+    100% {
+        background-color: var(--alert-background);
+    }
+
+    10%,
+    80% {
+        background-color: var(--warn-color);
+    }
+}
+
+@keyframes critical {
+
+    0%,
+    100% {
+        background-color: var(--alert-background);
+    }
+
+    10%,
+    80% {
+        background-color: var(--danger-color);
+    }
+}
+
+/* --- ANIMATIONS --- */
+.animate-done {
+    animation: done 2s infinite;
+}
+
+.animate-warning {
+    animation: warning 1.5s infinite;
+}
+
+.animate-critical {
+    animation: critical 0.75s infinite;
+}
+
+/* ============================== END ALERT STYLING ============================== */
+
+
+
+/* ============================== BUTTON ============================== */
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.btn-danger-alert,
+.btn-primary-alert {
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    box-shadow: -3px 3px 9px rgba(0, 0, 0, 0.25);
+    padding: 0.75rem 2.5rem;
+    border-radius: 9999px;
+    font-size: 14px;
+}
+
+.btn-primary,
+.btn-primary-alert {
+    background-color: var(--main-one-color);
+    color: white;
+    border: 3px solid var(--main-one-color);
+}
+
+.btn-primary:hover,
+.btn-primary-alert:hover {
+    background-color: var(--main-one-color-hover);
+    border: 3px solid var(--main-one-color-hover);
+}
+
+
+.btn-secondary {
+    background-color: white;
+    color: var(--danger-color);
+    border: 3px solid var(--danger-color);
+}
+
+.btn-secondary:hover {
+    background-color: lightgray;
+}
+
+
+.btn-danger,
+.btn-danger-alert {
+    background-color: var(--danger-color);
+    color: white;
+    border: 3px solid var(--danger-color);
+}
+
+.btn-danger:hover,
+.btn-danger-alert:hover {
+    background-color: var(--danger-color-hover);
+    border: 3px solid var(--danger-color-hover);
+}
+
+.btn-danger-alert,
+.btn-primary-alert {
+    padding: 0.75rem 3rem;
+}
+
+.btn-master {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.5rem;
+
+    background-color: var(--main-one-color);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 9999px;
+    padding: 0.65rem 2rem;
+    box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-master:hover {
+    background-color: var(--main-one-color-hover);
+}
+
+.btn-icon {
+    background-color: var(--main-one-color);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 0.75rem;
+    box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-icon:hover {
+    background-color: var(--main-one-color-hover);
+}
+
+.btn-edit {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--main-one-color-hover);
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 9999px;
+    padding: 0.35rem 1rem;
+    box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-edit:hover {
+    background-color: var(--main-one-color-hover-alt);
+}
+
+/* Mobile and Tablet breakpoint */
+@media (max-width: 1080px) {
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-danger {
+        padding: 0.5rem 1.25rem;
+        font-size: 14px;
+        box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-danger-alert,
+    .btn-primary-alert {
+        padding: 0.5rem 2.5rem;
+        box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.25);
+    }
+}
+
+/* ============================== BUTTON ============================== */
+
+
+/* ============================== BACKDROP ============================== */
+@supports (-webkit-backdrop-filter: none) or (backdrop-filter: none) {
+    .backdrop {
+        position: fixed;
+        background-color: rgb(0, 0, 0, 0.75);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        width: 100%;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        transition: 1s;
+    }
+
+    .backdrop-all {
+        position: fixed;
+        background-color: rgb(0, 0, 0, 0.5);
+        -webkit-backdrop-filter: blur(15px);
+        backdrop-filter: blur(15px);
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        z-index: 50;
+        transition: all 0.5s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .backdrop-bold {
+        position: fixed;
+        background-color: rgb(0, 0, 0, 0.9);
+        -webkit-backdrop-filter: blur(30px);
+        backdrop-filter: blur(30px);
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        z-index: 35;
+        transition: all 0.5s ease;
+    }
+
+    .backdrop-alert {
+        position: fixed;
+        background-color: rgb(0, 0, 0, 0.5);
+        -webkit-backdrop-filter: blur(15px);
+        backdrop-filter: blur(15px);
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        z-index: 65;
+        transition: all 0.5s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* ============================== BACKDROP ============================== */
+
+
+/* ============================== SHADOW ============================== */
+.shadow-form {
+    box-shadow: 0 0 0 3px var(--main-one-color-hover);
+}
+
+/* ============================== SHADOW ============================== */

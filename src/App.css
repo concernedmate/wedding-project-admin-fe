@@ -1,0 +1,182 @@
+/* ============================== SHADOW STYLING ============================== */
+.shadow-one {
+	box-shadow: -2px 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.shadow-two {
+	box-shadow: -3px 3px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================== SHADOW STYLING ============================== */
+
+
+
+/* ============================== TABLE STYLING ============================== */
+.table-master {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.table-master thead {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+
+.table-master th,
+.table-master td {
+	padding: 8px 16px;
+	text-align: center;
+}
+
+.table-master th {
+	padding-top: 15px;
+	padding-bottom: 15px;
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.table-master td {
+	font-size: 16px;
+	font-weight: 500;
+}
+
+
+.table-master tbody tr:nth-child(odd) {
+	background-color: rgb(200, 200, 200);
+}
+
+.table-master tbody tr:nth-child(even) {
+	background-color: rgb(225, 225, 225);
+}
+
+.table-master thead tr {
+	background-color: var(--color-main-one);
+	color: var(--color-main-two);
+}
+
+.table-master tbody tr .btn-action {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	cursor: pointer;
+	transition: all 0.6s ease;
+	cursor: pointer;
+}
+
+.table-master tbody tr .btn-action:hover {
+	color: white;
+	background-color: var(--color-main-one-hover);
+}
+
+/* ============================== TABLE STYLING END ============================== */
+
+
+
+/* ============================== INPUT FORM STYLING ============================== */
+.label-form-popup {
+	font-weight: 500;
+	font-size: 1rem;
+	color: var(--color-gray-700);
+	margin-bottom: 0.25rem;
+	display: block;
+}
+
+.input-form-popup {
+	width: 100%;
+	padding: 0.5rem 1.25rem;
+	border: 3px solid var(--color-main-one);
+	box-shadow: none;
+	border-radius: 9999px;
+	font-size: 1rem;
+	font-weight: 500;
+	margin-bottom: 1rem;
+	color: var(--color-gray-900);
+	background-color: var(--color-white);
+	transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.input-form-popup:focus {
+	border-color: transparent;
+	box-shadow: 0 0 0 3px var(--color-main-one-hover);
+	outline: none;
+}
+
+/* Popup Pilih Inpit Form */
+.label-filter-popup {
+	font-weight: 600;
+	font-size: 0.9rem;
+	color: white;
+	margin-bottom: 0.25rem;
+	display: block;
+}
+
+.input-filter-popup {
+	width: 80%;
+	padding: 0.4rem 1rem;
+	border: 2px solid var(--color-main-two);
+	border-radius: 9999px;
+	font-size: 0.9rem;
+	font-weight: 500;
+	color: var(--color-gray-900);
+	background-color: var(--color-white);
+	transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.input-filter-popup:focus {
+	border-color: transparent;
+	box-shadow: 0 0 0 3px var(--color-main-two-hover);
+	outline: none;
+}
+
+
+/* Input Change Password */
+.input-form-change {
+	width: 100%;
+	padding: 0.5rem 3rem 0.5rem 1.25rem;
+	border: 3px solid var(--color-main-one);
+	box-shadow: none;
+	border-radius: 9999px;
+	font-size: 1rem;
+	font-weight: 500;
+	color: var(--color-gray-900);
+	background-color: var(--color-white);
+	transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.input-form-change:focus {
+	border-color: transparent;
+	box-shadow: 0 0 0 3px var(--color-main-one-hover);
+	outline: none;
+}
+
+/* Input Change Password */
+
+
+@media only screen and (max-width: 1080px) {
+	.input-form-popup {
+		margin-bottom: 0.5rem;
+	}
+}
+
+/* ============================== INPUT FORM STYLING ============================== */
+
+
+
+/* ============================== BODY POPUP STYLING ============================== */
+.body-popup {
+	width: 100%;
+	max-height: 55vh;
+	display: flex;
+	overflow-y: auto;
+	gap: 1rem;
+}
+
+@media only screen and (max-width: 1080px) {
+	.body-popup {
+		flex-direction: column;
+	}
+}
+
+/* ============================== BODY POPUP STYLING ============================== */
