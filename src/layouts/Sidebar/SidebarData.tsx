@@ -1,13 +1,5 @@
-import {
-	Database,
-	User,
-	Package,
-	CircleDollarSign,
-	NotepadText,
-	SquarePercent,
-} from "lucide-react"
+import { Database, User, CircleDollarSign, NotepadText, SquarePercent, } from "lucide-react"
 import { BiSolidCategoryAlt } from "react-icons/bi"
-import { FaTags } from "react-icons/fa"
 import { FaArrowRightArrowLeft } from "react-icons/fa6"
 import { RiDashboardFill } from "react-icons/ri"
 import { TbClipboardSmile, TbReport, TbReportMoney } from "react-icons/tb"
@@ -16,16 +8,14 @@ export const sidebarData = [
 	{
 		title: "Dashboard",
 		path: "/dashboard",
-		icon: <RiDashboardFill  size={26} />,
+		icon: <RiDashboardFill size={26} />,
 	},
 	{
 		title: "Master",
 		icon: <Database size={26} />,
 		children: [
-			{ title: "User", path: "/master/users", icon: <User size={20} /> },
-			{ title: "Category", path: "/master/product_category", icon: <BiSolidCategoryAlt  size={20} /> },
-			{ title: "Tags", path: "/master/product_tags", icon: <FaTags  size={20} /> },
-			{ title: "Product", path: "/master/product", icon: <Package size={20} /> },
+			{ title: "User", path: "/master/user", icon: <User size={20} /> },
+			{ title: "Design", path: "/master/design", icon: <BiSolidCategoryAlt size={20} /> },
 		],
 	},
 	{

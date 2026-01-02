@@ -1,16 +1,16 @@
 import { BASE_URL } from "../constants"
-import type { AdminEntity, FormAdminEntity } from "../entities/AuthContextEntity"
+import type { UserEntity, FormUserEntity } from "../entities/AuthContextEntity"
 import FetchUtils from "../utils/fetch"
 
-interface AddAdminData {
+interface AddUserData {
 	username: string
-	email: string
+	password: string
 	grup: string
 }
 
-class AdminService {
-	static async GetAllAdmin(): Promise<AdminEntity[]> {
-		const resp = await FetchUtils.fetchData<AdminEntity[]>(`${BASE_URL}/api/v1/admin`)
+class UserService {
+	static async GetAllUser(): Promise<UserEntity[]> {
+		const resp = await FetchUtils.fetchData<UserEntity[]>(`${BASE_URL}/api/v1/user`)
 
 		if (resp.status !== 200) {
 			throw new Error(resp.message)
@@ -20,21 +20,20 @@ class AdminService {
 		}
 
 		for (let i = 0; i < resp.data.length; i++) {
-			if (typeof resp.data[i].admin_id != "number") { throw new Error("invalid admin_id value") }
-			if (typeof resp.data[i].email != "string") { throw new Error("invalid email value") }
+			if (typeof resp.data[i].user_id != "number") { throw new Error("invalid user_id value") }
 			if (typeof resp.data[i].grup != "string") { throw new Error("invalid grup value") }
-			if (new Date(resp.data[i].created_at).toString() == "Invalid Date") { throw new Error("invalid created_at value") }
+			// if (new Date(resp.data[i].created_at).toString() == "Invalid Date") { throw new Error("invalid created_at value") }
 		}
 
 		return resp.data
 	}
 
 	static async GetAllRoles(): Promise<string[]> {
-		return ['SuperAdmin', 'Admin', 'Editor', 'Viewer', 'Moderator', 'Contributor', 'Analyst', 'Developer', 'Support', 'Manager']
+		return ['User', 'Designer']
 	}
 
-	static async AddAdmin(data: AddAdminData): Promise<{ message: string }> {
-		const resp = await FetchUtils.fetchData(`${BASE_URL}/api/v1/admin`,
+	static async AddUser(data: AddUserData): Promise<{ message: string }> {
+		const resp = await FetchUtils.fetchData(`${BASE_URL}/api/v1/user`,
 			{
 				method: 'POST',
 				body: JSON.stringify({ ...data }),
@@ -49,11 +48,11 @@ class AdminService {
 		return resp
 	}
 
-	static async UpdateAdmin(admin_id: number, fields: FormAdminEntity): Promise<{ message: string }> {
-		const resp = await FetchUtils.fetchData(`${BASE_URL}/api/v1/admin`,
+	static async UpdateUser(user_id: number, fields: FormUserEntity): Promise<{ message: string }> {
+		const resp = await FetchUtils.fetchData(`${BASE_URL}/api/v1/user`,
 			{
 				method: 'PATCH',
-				body: JSON.stringify({ admin_id, fields }),
+				body: JSON.stringify({ user_id, fields }),
 				headers: { "Content-Type": "application/json" }
 			}
 		)
@@ -65,11 +64,11 @@ class AdminService {
 		return resp
 	}
 
-	static async DeleteAdmin(admin_id: number): Promise<{ message: string }> {
-		const resp = await FetchUtils.fetchData(`${BASE_URL}/api/v1/admin`,
+	static async DeleteUser(user_id: number): Promise<{ message: string }> {
+		const resp = await FetchUtils.fetchData(`${BASE_URL}/api/v1/user`,
 			{
 				method: 'DELETE',
-				body: JSON.stringify({ admin_id }),
+				body: JSON.stringify({ user_id }),
 				headers: { "Content-Type": "application/json" }
 			}
 		)
@@ -82,4 +81,4 @@ class AdminService {
 	}
 }
 
-export { AdminService }
+export { UserService }

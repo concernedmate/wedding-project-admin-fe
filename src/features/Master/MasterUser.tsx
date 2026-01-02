@@ -4,8 +4,8 @@ import { ButtonPopup, Popup } from "@/components/Popup/Popup"
 import PopupPilih from "@/components/Popup/PopupPilih"
 import type { PopUpPilihEntity } from "@/components/Popup/PopupPilihEntity"
 import { useApp } from "@/context/AppContext"
-import type { AdminEntity, FormAdminEntity } from "@/entities/AuthContextEntity"
-import { AdminService } from "@/services/user"
+import type { FormUserEntity, UserEntity } from "@/entities/AuthContextEntity"
+import { UserService } from "@/services/user"
 import ExcelUtils from "@/utils/excel"
 import filterUtils from "@/utils/filter-utils"
 import { CirclePlus, Pencil, RefreshCcw } from "lucide-react"
@@ -17,15 +17,15 @@ export default function MasterUserPage() {
 	const { setShowLoading, showAlertFunction } = useApp()
 
 	// ========================================= STATE VIEW =========================================  //
-	const [tableData, setTableData] = useState<AdminEntity[]>([])
-	const [tableDataCache, setTableDataCache] = useState<AdminEntity[]>([])
+	const [tableData, setTableData] = useState<UserEntity[]>([])
+	const [tableDataCache, setTableDataCache] = useState<UserEntity[]>([])
 	const [tableDataFilter, setTableDataFilter] = useState<{ [key: string]: string }>({})
 
-	const [sortColumnChoosed, setSortColumnChoosed] = useState<keyof AdminEntity | null>(null)
+	const [sortColumnChoosed, setSortColumnChoosed] = useState<keyof UserEntity | null>(null)
 	const [sortColumnType, setSortColumnType] = useState<"ascending" | "descending">("ascending")
 
-	const [selectedData, setSelectedData] = useState<AdminEntity | null>(null)
-	const [formData, setFormData] = useState<FormAdminEntity | null>(null)
+	const [selectedData, setSelectedData] = useState<UserEntity | null>(null)
+	const [formData, setFormData] = useState<FormUserEntity | null>(null)
 
 	const [showPopup, setShowPopup] = useState(false)
 
@@ -37,22 +37,22 @@ export default function MasterUserPage() {
 	// ========================================= SHORT & FILTER =========================================  //
 	const handleFilterAndSort = () => {
 		const table_filtered = tableDataCache
-			.filter((row) => filterUtils.FilterTable<AdminEntity>(row, tableDataFilter))
+			.filter((row) => filterUtils.FilterTable<UserEntity>(row, tableDataFilter))
 			.sort((a, b) => {
 				if (!sortColumnChoosed) return 0
 				if (sortColumnType === "ascending") {
-					return filterUtils.SortingTable<AdminEntity>(a, b, sortColumnChoosed)
+					return filterUtils.SortingTable<UserEntity>(a, b, sortColumnChoosed)
 				} else {
-					return filterUtils.SortingTable<AdminEntity>(b, a, sortColumnChoosed)
+					return filterUtils.SortingTable<UserEntity>(b, a, sortColumnChoosed)
 				}
 			})
 
 		setTableData(table_filtered)
 	}
 
-	function headerTable(column: keyof AdminEntity, columnName?: string) {
+	function headerTable(column: keyof UserEntity, columnName?: string) {
 		return (
-			<HeaderTableColumn<AdminEntity>
+			<HeaderTableColumn<UserEntity>
 				column={column}
 				columnName={columnName}
 				tableDataFilter={tableDataFilter}
@@ -78,17 +78,14 @@ export default function MasterUserPage() {
 		setShowLoading(true)
 
 		try {
-			const resp = await AdminService.GetAllRoles()
+			const resp = await UserService.GetAllRoles()
 			const formatted = resp.map(role => ({ role }))
 
 			setPopUpPilihEntity({
 				popupTitle: "Select Role",
 				tableContent: formatted,
 				onClick: row => {
-					setFormData(prev => ({
-						...prev,
-						grup: row.role
-					}))
+					setFormData(prev => ({ ...prev, grup: row.role }))
 					setShowPopup(true)
 				},
 				onClose: () => {
@@ -99,16 +96,13 @@ export default function MasterUserPage() {
 
 			setShowPopupPilih(true)
 		} catch (error) {
-			showAlertFunction({
-				message: error instanceof Error ? error.message : String(error),
-				type: "error"
-			})
+			showAlertFunction({ message: error instanceof Error ? error.message : String(error), type: "error" })
 		} finally {
 			setShowLoading(false)
 		}
 	}
 
-	function handleShowPopup(row?: AdminEntity) {
+	function handleShowPopup(row?: UserEntity) {
 		setSelectedData(row ?? null)
 		setFormData(null)
 		setShowPopup(true)
@@ -119,21 +113,21 @@ export default function MasterUserPage() {
 		setShowLoading(true)
 
 		try {
-			if (!formData) throw new Error("Form data is empty")
-			if (!formData.email) throw new Error("Email is required")
-			if (!formData.username) throw new Error("Username is required")
-			if (!formData.grup) throw new Error("Role is required")
+			if (!formData) { throw new Error("Form data is empty") }
+			if (!formData.username) { throw new Error("Username is required") }
+			if (!formData.password) { throw new Error("Password is required") }
+			if (!formData.grup) { throw new Error("Role is required") }
 
-			const response = await AdminService.AddAdmin({
-				email: formData.email,
+			const response = await UserService.AddUser({
 				username: formData.username,
+				password: formData.password,
 				grup: formData.grup
 			})
 
-			await generateData()
 			setFormData(null)
 			setShowPopup(false)
 
+			await generateData()
 			showAlertFunction({ message: response.message, type: "success", delay: 3 })
 		} catch (error) {
 			showAlertFunction({ message: error instanceof Error ? error.message : String(error), type: "error" })
@@ -149,7 +143,7 @@ export default function MasterUserPage() {
 		try {
 			if (!formData || !selectedData) throw new Error("Form data or selected data is empty")
 
-			const response = await AdminService.UpdateAdmin(selectedData.admin_id, formData)
+			const response = await UserService.UpdateUser(selectedData.user_id, formData)
 
 			await generateData()
 			setFormData(null)
@@ -165,7 +159,7 @@ export default function MasterUserPage() {
 	}
 
 	async function handleDelete() {
-		if (!selectedData?.admin_id) return
+		if (!selectedData?.user_id) return
 
 		showAlertFunction({
 			message: `Are you sure you want to delete '${selectedData.username}'?`,
@@ -174,7 +168,7 @@ export default function MasterUserPage() {
 			onOk: async () => {
 				setShowLoading(true)
 				try {
-					const response = await AdminService.DeleteAdmin(selectedData.admin_id)
+					const response = await UserService.DeleteUser(selectedData.user_id)
 
 					await generateData()
 					setSelectedData(null)
@@ -193,7 +187,7 @@ export default function MasterUserPage() {
 		setShowLoading(true)
 
 		try {
-			const response = await AdminService.GetAllAdmin()
+			const response = await UserService.GetAllUser()
 
 			setTableData(response)
 			setTableDataCache(response)
@@ -225,7 +219,7 @@ export default function MasterUserPage() {
 			})
 		}
 
-		ExcelUtils.export(`Master Users List`, column, values)
+		ExcelUtils.export(`Master User List`, column, values)
 	}
 	// ========================================= IMPORT AND EXPORT EXCEL =========================================  //
 
@@ -250,15 +244,8 @@ export default function MasterUserPage() {
 						<thead>
 							<tr>
 								<th>No</th>
-								<th>
-									{headerTable("username", "Username")}
-								</th>
-								<th>
-									{headerTable("email", "Email")}
-								</th>
-								<th>
-									{headerTable("grup", "Role")}
-								</th>
+								<th>{headerTable("username", "Username")}</th>
+								<th>{headerTable("grup", "Role")}</th>
 								<th>Action</th>
 							</tr>
 						</thead>
@@ -266,10 +253,9 @@ export default function MasterUserPage() {
 						<tbody>
 							{tableData.length > 0 ? (
 								tableData.map((user, index) => (
-									<tr key={user.admin_id}>
+									<tr key={user.user_id}>
 										<td>{index + 1}</td>
 										<td>{user.username}</td>
-										<td>{user.email}</td>
 										<td>{user.grup}</td>
 										<td className="btn-action" onClick={() => handleShowPopup(user)}>
 											<Pencil size={15} strokeWidth={3} /> Edit
@@ -287,6 +273,7 @@ export default function MasterUserPage() {
 					</table>
 				</div>
 			</div>
+
 			{/* Popup */}
 			<Popup
 				popupTitle={selectedData ? "Edit User" : "Add User"}
@@ -295,7 +282,7 @@ export default function MasterUserPage() {
 				popupContent={<>
 					<form onSubmit={selectedData ? handleSaveUpdate : handleSaveAdd} className="body-popup">
 						<div className="flex-1 flex flex-col gap-1 px-1">
-							<InputForm<FormAdminEntity>
+							<InputForm<FormUserEntity>
 								label="Username"
 								formKey="username"
 								type="text"
@@ -304,7 +291,17 @@ export default function MasterUserPage() {
 								original_value={selectedData?.username}
 							/>
 
-							<InputForm<FormAdminEntity>
+							{!selectedData &&
+								<InputForm<FormUserEntity>
+									label="Password"
+									formKey="password"
+									type="password"
+									setForm={setFormData}
+									value={formData?.password}
+								/>
+							}
+
+							<InputForm<FormUserEntity>
 								label="Role"
 								formKey="grup"
 								type="text"
@@ -313,17 +310,6 @@ export default function MasterUserPage() {
 								original_value={selectedData?.grup}
 								popupPilih={true}
 								placeholder="Select Role"
-							/>
-						</div>
-
-						<div className="flex-1 flex flex-col gap-1 px-1">
-							<InputForm<FormAdminEntity>
-								label="Email"
-								formKey="email"
-								type="text"
-								setForm={setFormData}
-								value={formData?.email}
-								original_value={selectedData?.email}
 							/>
 						</div>
 					</form>

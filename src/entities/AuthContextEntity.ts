@@ -1,21 +1,18 @@
-interface AdminEntity {
-    admin_id: number
+interface UserEntity {
+    user_id: number
     username: string
-    email: string
     grup: string
-    created_at: Date
 }
 
-interface FormAdminEntity {
+interface FormUserEntity {
     username?: string
-    email?: string
+    password?: string
     grup?: string
 }
 
 interface AuthContextEntity {
     username: string
-    email: string
     grup: string
 }
 
-export type { AdminEntity, FormAdminEntity, AuthContextEntity }
+export type { UserEntity, FormUserEntity, AuthContextEntity }

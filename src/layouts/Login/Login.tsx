@@ -41,7 +41,7 @@ export default function LoginPage() {
     return <div className="h-screen w-screen bg-main-one flex items-center justify-center bg-cover bg-center px-4 overflow-hidden">
         <div className="relative w-md px-6 md:px-8 py-8 md:py-12 bg-white rounded-4xl shadow-2xl transition-all duration-300 text-black">
             <h2 className="text-2xl md:text-3xl font-bold text-center mb-4 ultraFont">
-                AUTOBOATGUY
+                WEDDING PROJECT
             </h2>
             <h4 className="text-xl md:text-2xl font-bold text-center mb-8">
                 LOGIN ADMIN
